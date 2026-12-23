@@ -1,6 +1,6 @@
 services:
   app:
-    image: eibrahim/fluid-calendar:latest
+    image: eibrahim/fluid-calendar:1.5.0
     ports:
       - "3000:3000"
     env_file:
