@@ -14,6 +14,7 @@ import { useSettingsStore } from "@/store/settings";
 import { TimeFormat, WeekStartDay } from "@/types/settings";
 
 import { SettingRow, SettingsSection } from "./SettingsSection";
+import { TimeZonePicker } from "./TimeZonePicker";
 
 export function UserSettings() {
   const { data: session } = useSession();
@@ -27,87 +28,6 @@ export function UserSettings() {
   const weekStarts: { value: WeekStartDay; label: string }[] = [
     { value: "sunday", label: "Sunday" },
     { value: "monday", label: "Monday" },
-  ];
-
-  // Comprehensive list of common timezones
-  const timeZones = [
-    // UTC
-    "UTC",
-    // North America
-    "America/Anchorage",
-    "America/Chicago",
-    "America/Denver",
-    "America/Edmonton",
-    "America/Halifax",
-    "America/Los_Angeles",
-    "America/Mexico_City",
-    "America/Montreal",
-    "America/New_York",
-    "America/Phoenix",
-    "America/Toronto",
-    "America/Vancouver",
-    "America/Winnipeg",
-    // South America
-    "America/Bogota",
-    "America/Buenos_Aires",
-    "America/Caracas",
-    "America/Lima",
-    "America/Santiago",
-    "America/Sao_Paulo",
-    // Europe
-    "Europe/Amsterdam",
-    "Europe/Athens",
-    "Europe/Berlin",
-    "Europe/Brussels",
-    "Europe/Budapest",
-    "Europe/Copenhagen",
-    "Europe/Dublin",
-    "Europe/Helsinki",
-    "Europe/Istanbul",
-    "Europe/Lisbon",
-    "Europe/London",
-    "Europe/Madrid",
-    "Europe/Moscow",
-    "Europe/Oslo",
-    "Europe/Paris",
-    "Europe/Prague",
-    "Europe/Rome",
-    "Europe/Stockholm",
-    "Europe/Vienna",
-    "Europe/Warsaw",
-    "Europe/Zurich",
-    // Asia
-    "Asia/Bangkok",
-    "Asia/Dubai",
-    "Asia/Hong_Kong",
-    "Asia/Jakarta",
-    "Asia/Jerusalem",
-    "Asia/Karachi",
-    "Asia/Kolkata",
-    "Asia/Kuala_Lumpur",
-    "Asia/Manila",
-    "Asia/Riyadh",
-    "Asia/Seoul",
-    "Asia/Shanghai",
-    "Asia/Singapore",
-    "Asia/Taipei",
-    "Asia/Tokyo",
-    // Africa
-    "Africa/Cairo",
-    "Africa/Casablanca",
-    "Africa/Johannesburg",
-    "Africa/Lagos",
-    "Africa/Nairobi",
-    // Oceania
-    "Australia/Adelaide",
-    "Australia/Brisbane",
-    "Australia/Darwin",
-    "Australia/Melbourne",
-    "Australia/Perth",
-    "Australia/Sydney",
-    "Pacific/Auckland",
-    "Pacific/Fiji",
-    "Pacific/Honolulu",
   ];
 
   return (
@@ -187,21 +107,10 @@ export function UserSettings() {
         label="Time Zone"
         description="Your current time zone setting"
       >
-        <Select
+        <TimeZonePicker
           value={user.timeZone}
-          onValueChange={(value) => updateUserSettings({ timeZone: value })}
-        >
-          <SelectTrigger>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent className="max-h-[300px]">
-            {timeZones.map((zone) => (
-              <SelectItem key={zone} value={zone}>
-                {zone.replace(/_/g, " ")}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+          onChange={(timeZone) => updateUserSettings({ timeZone })}
+        />
       </SettingRow>
     </SettingsSection>
   );
